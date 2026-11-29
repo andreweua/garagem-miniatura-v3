@@ -1,0 +1,59 @@
+name: Build iOS App (Apple Silicon / Xcode)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-ios:
+    name: Build iOS App Bundle
+    runs-on: macos-14
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install NPM Dependencies
+        run: npm ci
+
+      - name: Run Lint & Tests
+        run: |
+          npm run lint
+          npm run test
+
+      - name: Build Web Bundle
+        env:
+          VITE_APP_FLAVOR: ${{ vars.VITE_APP_FLAVOR || 'garagem' }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: npm run build
+
+      - name: Sync Capacitor iOS (with CocoaPods)
+        run: npx cap sync ios
+
+      - name: Build Unsigned iOS Simulator App
+        working-directory: ios/App
+        run: |
+          xcodebuild \
+            -workspace App.xcworkspace \
+            -scheme App \
+            -configuration Release \
+            -sdk iphonesimulator \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload iOS Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Garagem-Miniatura-iOS-Simulator-App
+          path: ios/App/build/Build/Products/Release-iphonesimulator/App.app
+          retention-days: 14
