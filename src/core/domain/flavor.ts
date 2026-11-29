@@ -19,7 +19,7 @@ const activeFlavor: AppFlavor = rawFlavor === 'universal' ? 'universal' : 'garag
 
 const publicSiteUrl =
   (import.meta.env.VITE_PUBLIC_SITE_URL as string | undefined)?.replace(/\/+$/, '') ||
-  'https://andreweua.github.io/garagem-miniatura';
+  'https://andreweua.github.io/garagem-miniatura-v3';
 
 export const FLAVOR_CONFIG: FlavorConfig =
   activeFlavor === 'universal'
