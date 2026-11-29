@@ -1,0 +1,29 @@
+# Dependências e builds
+node_modules/
+dist/
+coverage/
+exports/
+*.local
+
+# Variáveis de ambiente
+.env
+.env.local
+.env.*.local
+
+# Credenciais e assinaturas Android (NUNCA versionar!)
+android/keystore.properties
+android/app/*.jks
+android/app/*.keystore
+*.jks
+*.keystore
+android/local.properties
+android/.gradle/
+android/app/build/
+android/build/
+
+# Logs e editor
+*.log
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
