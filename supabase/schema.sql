@@ -65,26 +65,37 @@ create table if not exists public.item_photos (
 create index if not exists idx_photos_owner on public.item_photos(owner_id);
 create index if not exists idx_photos_item on public.item_photos(item_id);
 
--- 4. ROW LEVEL SECURITY (RLS) — Isolamento estrito por colecionador
+-- 4. PERMISSÕES DE TABELA + ROW LEVEL SECURITY (RLS) — Isolamento estrito por colecionador
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on table public.collections to authenticated;
+grant select, insert, update, delete on table public.collection_items to authenticated;
+grant select, insert, update, delete on table public.item_photos to authenticated;
+
 alter table public.collections enable row level security;
 alter table public.collection_items enable row level security;
 alter table public.item_photos enable row level security;
 
+drop policy if exists "Usuário gerencia apenas suas coleções" on public.collections;
 create policy "Usuário gerencia apenas suas coleções"
   on public.collections
   for all
+  to authenticated
   using (auth.uid() = owner_id)
   with check (auth.uid() = owner_id);
 
+drop policy if exists "Usuário gerencia apenas seus itens" on public.collection_items;
 create policy "Usuário gerencia apenas seus itens"
   on public.collection_items
   for all
+  to authenticated
   using (auth.uid() = owner_id)
   with check (auth.uid() = owner_id);
 
+drop policy if exists "Usuário gerencia apenas suas fotos" on public.item_photos;
 create policy "Usuário gerencia apenas suas fotos"
   on public.item_photos
   for all
+  to authenticated
   using (auth.uid() = owner_id)
   with check (auth.uid() = owner_id);
 
