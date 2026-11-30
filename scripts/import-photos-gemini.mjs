@@ -19,7 +19,12 @@ import crypto from 'node:crypto';
 import JSZip from 'jszip';
 
 const SUPPORTED_EXT = new Set(['.jpg', '.jpeg', '.png', '.webp']);
-const MODELS_FALLBACK = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-2.5-flash-lite'];
+const MODELS_FALLBACK = [
+  'gemini-3.5-flash-lite',
+  'gemini-3.5-flash',
+  'gemini-3.8-flash',
+  'gemini-3-flash-preview'
+];
 
 const TEMPLATE_PROMPTS = {
   diecast: {
