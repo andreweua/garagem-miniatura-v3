@@ -33,7 +33,7 @@ export const FLAVOR_CONFIG: FlavorConfig =
         universalTemplatesByDefault: true,
         appId: 'br.com.pereiralabs.acervo',
         publicSiteUrl,
-        supportEmail: 'louzaepereira@gmail.com',
+        supportEmail: 'louzadaepereira@gmail.com',
         developerSignature:
           'Desenvolvido por: PereiraLabs - Divisão de Tecnologia e IA | Louzada & Pereira - Soluções Digitais.'
       }
@@ -47,7 +47,7 @@ export const FLAVOR_CONFIG: FlavorConfig =
         universalTemplatesByDefault: false,
         appId: 'br.com.pereiralabs.garagemminiatura',
         publicSiteUrl,
-        supportEmail: 'louzaepereira@gmail.com',
+        supportEmail: 'louzadaepereira@gmail.com',
         developerSignature:
           'Desenvolvido por: PereiraLabs - Divisão de Tecnologia e IA | Louzada & Pereira - Soluções Digitais.'
       };
