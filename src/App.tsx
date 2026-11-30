@@ -45,9 +45,11 @@ function MainShell() {
   const [editingItem, setEditingItem] = useState<CollectionItem | null>(null);
   const [exitedWebSession, setExitedWebSession] = useState(false);
   const [ready, setReady] = useState(false);
+  const [dbFallbackReady, setDbFallbackReady] = useState(false);
 
   const settings = useLiveQuery(() => db.settings.get('app'), []) ?? DEFAULT_APP_SETTINGS;
-  const collections = useLiveQuery(() => collectionRepo.listCollections(), []);
+  const collectionsQuery = useLiveQuery(() => collectionRepo.listCollections(), []);
+  const collections = collectionsQuery ?? (dbFallbackReady ? [] : undefined);
 
   const activeCollection =
     collections?.find((c) => c.id === settings.activeCollectionId) ?? collections?.[0] ?? null;
@@ -64,6 +66,14 @@ function MainShell() {
 
   useEffect(() => {
     let active = true;
+    const timer = window.setTimeout(() => {
+      if (active) {
+        setReady(true);
+        setDbFallbackReady(true);
+        hideNativeSplash();
+      }
+    }, 2500);
+
     ensureAppSettings()
       .catch(() => {
         // Segue com configurações padrão se o armazenamento demorar
@@ -76,6 +86,7 @@ function MainShell() {
       });
     return () => {
       active = false;
+      window.clearTimeout(timer);
     };
   }, []);
 
