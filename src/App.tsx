@@ -22,7 +22,7 @@ import {
   registerHardwareBackButton
 } from './core/native/capacitorBridge';
 import { collectionRepo } from './core/storage/collectionRepository';
-import { DEFAULT_APP_SETTINGS, ensureAppSettings } from './core/storage/db';
+import { db, DEFAULT_APP_SETTINGS, ensureAppSettings } from './core/storage/db';
 import { AuthProvider, useAuth } from './app/providers/AuthContext';
 import { ToastProvider } from './app/providers/ToastContext';
 import { PwaUpdatePrompt } from './components/ui/PwaUpdatePrompt';
@@ -46,7 +46,7 @@ function MainShell() {
   const [exitedWebSession, setExitedWebSession] = useState(false);
   const [ready, setReady] = useState(false);
 
-  const settings = useLiveQuery(() => ensureAppSettings(), []) ?? DEFAULT_APP_SETTINGS;
+  const settings = useLiveQuery(() => db.settings.get('app'), []) ?? DEFAULT_APP_SETTINGS;
   const collections = useLiveQuery(() => collectionRepo.listCollections(), []);
 
   const activeCollection =
@@ -63,10 +63,20 @@ function MainShell() {
   );
 
   useEffect(() => {
-    ensureAppSettings().finally(() => {
-      setReady(true);
-      hideNativeSplash();
-    });
+    let active = true;
+    ensureAppSettings()
+      .catch(() => {
+        // Segue com configurações padrão se o armazenamento demorar
+      })
+      .finally(() => {
+        if (active) {
+          setReady(true);
+          hideNativeSplash();
+        }
+      });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Sincroniza tema claro/escuro com DOM e StatusBar nativo Android/iOS

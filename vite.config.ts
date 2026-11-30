@@ -17,13 +17,12 @@ export default defineConfig({
     }
   },
   build: {
+    chunkSizeWarningLimit: 700,
     rollupOptions: {
       output: {
         manualChunks: {
-          'vendor-react': ['react', 'react-dom'],
           'vendor-supabase': ['@supabase/supabase-js'],
-          'vendor-storage': ['dexie', 'dexie-react-hooks', 'jszip', 'zod'],
-          'vendor-ui': ['lucide-react']
+          'vendor-zip': ['jszip']
         }
       }
     }

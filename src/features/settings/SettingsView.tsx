@@ -23,6 +23,7 @@ import {
   importLegacyV2Json
 } from '../../core/storage/backupService';
 import { collectionRepo } from '../../core/storage/collectionRepository';
+import { isGoogleAuthEnabled } from '../../core/cloud/supabaseClient';
 import { useAuth } from '../../app/providers/AuthContext';
 import { useToast } from '../../app/providers/ToastContext';
 
@@ -330,13 +331,15 @@ export function SettingsView({ settings, onExitApp }: SettingsViewProps) {
                 <LogIn className="h-4 w-4" />
                 {authMode === 'login' ? 'Entrar com E-mail' : 'Criar Conta'}
               </button>
-              <button
-                type="button"
-                onClick={signInWithGoogle}
-                className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold dark:border-slate-700"
-              >
-                Continuar com Google
-              </button>
+              {isGoogleAuthEnabled && (
+                <button
+                  type="button"
+                  onClick={signInWithGoogle}
+                  className="rounded-xl border border-slate-300 px-3.5 py-2 text-xs font-semibold dark:border-slate-700"
+                >
+                  Continuar com Google
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => setAuthMode((m) => (m === 'login' ? 'signup' : 'login'))}
