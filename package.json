@@ -1,7 +1,7 @@
 {
   "name": "garagem-miniatura",
   "private": true,
-  "version": "3.0.1",
+  "version": "3.0.2",
   "type": "module",
   "description": "Garagem em Miniatura — Plataforma PWA e App Android (Capacitor 7) para colecionadores independentes, construída sobre motor multi-coleção PereiraLabs (Local-First + Supabase Sync).",
   "scripts": {
